@@ -486,7 +486,10 @@ class section_info implements IteratorAggregate {
             if (!$parentcm->uservisible) {
                 return false;
             }
-            $result = $parentcm->get_section_info()->uservisible;
+            // A module fragment whose revision no longer matches is left out of the compiled
+            // modinfo, so the parent section may not resolve. Fail closed when it does not.
+            $result = $parentcm->get_section_info()->uservisible ?? false;
+
             return $result;
         }
 
@@ -619,8 +622,6 @@ class section_info implements IteratorAggregate {
 
         // Course id stored in course table.
         unset($section->course);
-        // Sequence stored implicity in modinfo $sections array.
-        unset($section->sequence);
 
         // Remove default data.
         foreach (self::$sectioncachedefaults as $field => $value) {

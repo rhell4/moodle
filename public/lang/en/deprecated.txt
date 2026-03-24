@@ -120,3 +120,4 @@ homeheader,core
 revokedapitoken,core_error
 deletecheckfull,core
 completion_manual:aria:markdone,core_course
+cachedef_locking,core_cache
